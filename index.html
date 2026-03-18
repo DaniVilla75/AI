@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía práctica · Prompts efectivos</title>
+    <style>
+        /* reset + variables suaves */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            background: linear-gradient(145deg, #e9eff9 0%, #dbe5f0 100%);
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+
+        /* header degradado amigable */
+        header {
+            background: linear-gradient(105deg, #1e2b5e 0%, #3a4a8c 40%, #5f4b8b 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        header h1 span {
+            background: linear-gradient(120deg, #fbc2eb, #a6c1ee);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .version {
+            margin-top: 0.75rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            background: rgba(255,255,255,0.15);
+            display: inline-block;
+            padding: 0.3rem 1.5rem;
+            border-radius: 40px;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* secciones */
+        section {
+            padding: 2.5rem 2rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            background: white;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+            border-left: 6px solid #5f4b8b;
+            color: #1e2b5e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2 i {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        /* plantilla destacada */
+        .plantilla {
+            background: #f1f4fd;
+            border-left: 6px solid #3a4a8c;
+            padding: 1.8rem;
+            margin: 1.5rem 0;
+            border-radius: 0 20px 20px 0;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            font-size: 1rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            word-break: break-word;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.02);
+            color: #0b1e3a;
+            border-top: 2px solid #e0e7ff;
+            border-bottom: 2px solid #e0e7ff;
+            border-right: 2px solid #e0e7ff;
+        }
+
+        /* tarjetas de ejemplo */
+        .ejemplo {
+            background: #ffffff;
+            border: 2px solid #dee5f0;
+            border-radius: 24px;
+            padding: 1.8rem;
+            margin: 1.8rem 0;
+            box-shadow: 0 8px 18px -6px rgba(50, 50, 80, 0.12);
+            transition: transform 0.1s ease;
+        }
+
+        .ejemplo:hover {
+            border-color: #b1c3e0;
+        }
+
+        .categoria {
+            background: linear-gradient(145deg, #1e2b5e, #4a3f7a);
+            color: white;
+            padding: 0.4rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1rem;
+            border: 1px solid #ffffff50;
+        }
+
+        .ejemplo h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ejemplo h3::before {
+            content: "✨";
+            font-size: 1.8rem;
+            opacity: 0.7;
+        }
+
+        /* tabla elegante */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0 0.5rem;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 18px -8px rgba(0,20,40,0.15);
+            background: white;
+        }
+
+        th {
+            background-color: #eef2fa;
+            color: #1f2b48;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 1rem 1rem;
+        }
+
+        td {
+            padding: 1rem 1rem;
+            border-bottom: 1px solid #dce3ef;
+            color: #1e293b;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* reglas tipo cards */
+        .reglas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 0.5rem;
+        }
+
+        .regla {
+            background: #eef6f0;
+            border-left: 6px solid #2c6e4f;
+            padding: 1.5rem 1.2rem;
+            border-radius: 0 20px 20px 0;
+            box-shadow: 0 10px 15px -12px #1f3f2e;
+            border-top: 1px solid #cfe2d4;
+            border-bottom: 1px solid #cfe2d4;
+            border-right: 1px solid #cfe2d4;
+        }
+
+        .regla strong {
+            color: #1d543c;
+            font-size: 1.2rem;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        /* footer bonito */
+        footer {
+            background: #f8fafd;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: #2d3a5e;
+            font-size: 1.1rem;
+            border-top: 2px dashed #a5b8d9;
+        }
+
+        footer p {
+            max-width: 600px;
+            margin: 0 auto 0.5rem;
+        }
+
+        footer em {
+            background: #f1e9ff;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-style: normal;
+            color: #3a2b5c;
+            font-weight: 500;
+        }
+
+        /* responsive fino */
+        @media (max-width: 700px) {
+            body { padding: 0.8rem; }
+            .container { border-radius: 2rem; }
+            section { padding: 2rem 1.2rem; }
+            h2 { font-size: 1.6rem; }
+            .plantilla { font-size: 0.9rem; padding: 1.2rem; }
+            .ejemplo { padding: 1.2rem; }
+        }
+
+        @media (max-width: 450px) {
+            .reglas { grid-template-columns: 1fr; }
+            .version { font-size: 0.9rem; }
+        }
+
+        /* pequeños toques */
+        .badge-arg {
+            background: #f9f3e8;
+            color: #323f4f;
+            border-radius: 30px;
+            padding: 0.1rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 Guía práctica<br><span>para prompts efectivos</span></h1>
+            <p class="version">Versión 1.0 · Marzo 2026 · uso cotidiano · adultos</p>
+        </header>
+
+        <!-- PLANTILLA BASE (siempre visible) -->
+        <section>
+            <h2>📋 Plantilla base · copiala</h2>
+            <div class="plantilla">
+Actuá como [ROL ESPECÍFICO] 
+Tarea: [QUÉ EXACTAMENTE] 
+Contexto: [DATOS CLAVE — argentina, familia, etc.] 
+Formato: [CÓMO LO QUIERO: lista, tabla, pasos] 
+Límites: [PALABRAS / PÁGINAS / EXTENSIÓN]
+            </div>
+            <p style="margin-top: 1rem; color: #2a3e6b; font-weight: 450;">🧩 Completá los 5 puntos y obtené respuestas útiles siempre.</p>
+        </section>
+
+        <!-- EDUCATIVOS -->
+        <section>
+            <h2>📚 Educativos · estudiantes / docentes</h2>
+            <div class="categoria">secundaria · universidad</div>
+            <div class="ejemplo">
+                <h3>Biología · fotosíntesis</h3>
+                <div class="plantilla">
+Actuá como profesor de Biología (secundaria Argentina).  
+Tarea: explicá fotosíntesis para examen de 4to año.  
+Contexto: alumnos de 15 años, nivel inicial, usan libro Aula Hoy.  
+Formato: 1. Definición simple | 2. 6 pasos numerados | 3. diagrama ASCII | 4. 3 preguntas de repaso.  
+Límites: máximo 300 palabras.
+                </div>
+            </div>
+            <div class="ejemplo">
+                <h3>Excel · fórmula SI anidada</h3>
+                <div class="plantilla">
+Actuá como docente de Excel (Microsoft).  
+Tarea: tutorial paso a paso de “SI anidadas” con ejemplo real.  
+Contexto: empleados de oficina, nivel principiante, planillas de comisiones.  
+Formato: 5 pasos claros + tabla comparativa |Problema|Fórmula|Resultado| + ejemplo descargable .xlsx.  
+Límites: 400 palabras máximo.
+                </div>
+            </div>
+        </section>
+
+        <!-- EMPRESARIALES -->
+        <section>
+            <h2>💼 Empresariales · informes / propuestas</h2>
+            <div class="categoria">trabajo · B2B</div>
+            <div class="ejemplo">
+                <h3>Informe ejecutivo · ventas Q1 2026</h3>
+                <div class="plantilla">
+Actuá como consultor senior (empresas Argentina).  
+Tarea: resumí desempeño ventas Q1 2026.  
+Contexto: +15% facturación, +8% costos, 3 clientes nuevos, equipo 12 personas.  
+Formato: ## RESUMEN · 3 KPIS principales · 5 ACCIONES concretas · tabla RIESGOS y oportunidades.  
+Límites: media página.
+                </div>
+            </div>
+            <div class="ejemplo">
+                <h3>Propuesta comercial · CRM metalúrgica</h3>
+                <div class="plantilla">
+Actuá como gerente comercial B2B (Argentina).  
+Tarea: redactá propuesta de CRM para metalúrgica.  
+Contexto: presupuesto $2.8M en 12 meses, proyectamos +25% ventas, cliente en provincia Bs As.  
+Formato: PROBLEMA principal | SOLUCIÓN a medida | ROI estimado | CTA: “firmar HOY”.  
+Límites: 1 página ejecutiva.
+                </div>
+            </div>
+        </section>
+
+        <!-- COTIDIANOS (VARIOS EJEMPLOS) -->
+        <section>
+            <h2>🏠 Cotidianos · familia / hogar / compras</h2>
+            <div class="categoria">vida diaria · Argentina</div>
+            <div class="ejemplo">
+                <h3>Lista de compras semanal</h3>
+                <div class="plantilla">
+Actuá como organizador familiar.  
+Tarea: lista de compras para familia de 4.  
+Contexto: presupuesto $150K, una persona sin gluten, compramos en Coto y Disco, buscando ofertas.  
+Formato: tabla |Categoría|Producto|Cantidad|Precio estimado| → total final.  
+Límites: máximo 30 ítems.
+                </div>
+            </div>
+            <div class="ejemplo">
+                <h3>Viaje a Tandil · 3 días</h3>
+                <div class="plantilla">
+Actuá como planificador de viajes (Argentina).  
+Tarea: itinerario Azul → Tandil para 2 adultos + 1 niño.  
+Contexto: presupuesto total $400K, salida viernes vuelta domingo, buscan sierras y actividades familiares.  
+Formato: Día1 | Día2 | Día3 (regreso) + tabla de |Gastos estimados|.  
+Límites: hoja simple.
+                </div>
+            </div>
+            <div class="ejemplo">
+                <h3>Heladera LG no enfría</h3>
+                <div class="plantilla">
+Actuá como técnico en refrigeración (20 años de oficio).  
+Tarea: diagnóstico para heladera LG GN-B492SL que no enfría.  
+Contexto: ruidos normales, motor funciona, freezer algo de escarcha.  
+Formato: causas probables en % | pasos de diagnóstico | repuestos sugeridos (MercadoLibre) | ¿cuándo llamar sí o sí al técnico?.  
+Límites: concreto, sin vueltas.
+                </div>
+            </div>
+        </section>
+
+        <!-- PROFESIONALES SALUD / FINANZAS -->
+        <section>
+            <h2>⚕️ Profesionales · salud · finanzas</h2>
+            <div class="categoria">consultas rápidas</div>
+            <div class="ejemplo">
+                <h3>Dolor lumbar · oficinista</h3>
+                <div class="plantilla">
+Actuá como médico clínico (Argentina).  
+Tarea: orientación para dolor lumbar en oficinista de 45 años.  
+Contexto: dolor postural, empeora al estar sentado, sin diagnóstico previo.  
+Formato: Causas frecuentes | 3 ejercicios de 5 minutos | remedios OTC recomendados | 🚩 signos de urgencia.  
+Límites: máximo 250 palabras.
+                </div>
+            </div>
+            <div class="ejemplo">
+                <h3>Presupuesto mensual $850K · familia 4</h3>
+                <div class="plantilla">
+Actuá como planificador financiero (CFP latam).  
+Tarea: organizar presupuesto familiar con sueldo $850K.  
+Contexto: familia 4 en Azul, 2 adultos trabajan, buscan ahorrar para vacaciones.  
+Formato: tabla |Categoría|Presupuesto|Gasto real| + cálculo de ahorro automático.  
+Límites: una página clara.
+                </div>
+            </div>
+        </section>
+
+        <!-- REGLAS DE ORO -->
+        <section>
+            <h2>✅ Reglas de ORO · prompts imbatibles</h2>
+            <div class="reglas">
+                <div class="regla"><strong>1. ROL específico</strong> “abogado laboral BsAs” · no solo “experto”</div>
+                <div class="regla"><strong>2. UNA tarea</strong> máximo una acción principal por prompt</div>
+                <div class="regla"><strong>3. Datos arriba</strong> contexto clave en las primeras 2 líneas</div>
+                <div class="regla"><strong>4. Formato visual</strong> tablas, negritas, viñetas, títulos</div>
+                <div class="regla"><strong>5. Límite concreto</strong> “máx 300 palabras”, “media página”</div>
+            </div>
+        </section>
+
+        <!-- FOOTER + RECORDATORIO -->
+        <footer>
+            <p>💡 <strong><a href="image.html">Para imágenes</a></strong></p>
+            <p>Daniel Villarruel<em>2026</em>IA</p>
+            
+        </footer>
+    </div>
+</body>
+</html>

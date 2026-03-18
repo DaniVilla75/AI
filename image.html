@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 Guía Prompts IA Imágenes · filtros/ángulos 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            line-height: 1.6; color: #1e1e2f; 
+            background: radial-gradient(circle at 10% 30%, #1a1b3f, #0b0b1a);
+            min-height: 100vh; padding: 1.8rem 1rem;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .container { 
+            max-width: 1100px; margin: 0 auto; 
+            background: rgba(255, 255, 255, 0.97); 
+            border-radius: 2.5rem; 
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255,215,0,0.2);
+            backdrop-filter: blur(2px); overflow: hidden;
+        }
+        header { 
+            background: linear-gradient(145deg, #ff416c, #ff4b2b, #f9d423); 
+            color: white; padding: 3.5rem 2rem; text-align: center;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+            border-bottom: 4px solid #ffe484;
+        }
+        h1 { font-size: clamp(2.2rem, 7vw, 3.8rem); margin-bottom: 0.5rem; font-weight: 800; letter-spacing: -0.02em; }
+        .subtitle { font-size: 1.3rem; opacity: 0.95; font-weight: 400; background: rgba(0,0,0,0.2); display: inline-block; padding: 0.3rem 1.8rem; border-radius: 40px; backdrop-filter: blur(4px); margin-top: 0.5rem; }
+        
+        section { padding: 3rem 2.5rem; border-bottom: 1px solid #eef2f6; }
+        section:last-of-type { border-bottom: none; }
+        
+        h2 { 
+            color: #0a0f2e; font-size: 2.2rem; margin-bottom: 2rem;
+            display: flex; align-items: center; gap: 1rem; font-weight: 600;
+            border-left: 8px solid #ff4b2b; padding-left: 1.5rem;
+        }
+        .estructura { 
+            background: linear-gradient(145deg, #1e293b, #0f172a); 
+            color: #e2e8f0; padding: 2.2rem; border-radius: 24px; 
+            font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 1rem;
+            margin: 2rem 0 1rem; border: 1px solid #facc15; box-shadow: 0 12px 28px -10px #00000080;
+            line-height: 1.8;
+        }
+        
+        .prompt-card { 
+            background: white; border: 2px solid #f0f2f8; 
+            border-radius: 28px; padding: 2rem 2rem; margin: 2rem 0;
+            box-shadow: 0 15px 35px -12px #1e293b80;
+            transition: all 0.25s ease; position: relative;
+        }
+        .prompt-card:hover { 
+            transform: scale(1.01) translateY(-6px); 
+            border-color: #ff7b2b; box-shadow: 0 25px 40px -14px #f97316;
+        }
+        .prompt-title { 
+            color: #0b1120; font-size: 1.7rem; font-weight: 700; 
+            margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.7rem;
+        }
+        .prompt-title::before { content: "✨"; font-size: 2rem; }
+        .prompt-text { 
+            background: #f8fafd; border-radius: 20px; 
+            padding: 1.8rem; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem; line-height: 1.7; border-left: 6px solid #ff7b2b;
+            margin: 1.5rem 0; border: 1px solid #e9eef4; box-shadow: inset 0 2px 8px #cbd5e1;
+        }
+        .filtros { 
+            background: #eef2ff; padding: 0.8rem 1.5rem; border-radius: 40px;
+            font-size: 0.95rem; color: #1e293b; display: inline-block; 
+            border: 1px solid #c7d2fe; font-weight: 500;
+        }
+        
+        .comparacion { 
+            background: #f1f5f9; border-radius: 28px; padding: 2rem; margin: 3rem 0;
+            overflow-x: auto;
+        }
+        table { 
+            width: 100%; border-collapse: collapse; font-size: 1rem;
+            background: white; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 10px 25px -8px #1e293b;
+        }
+        th { background: linear-gradient(145deg, #1e293b, #2d3a5e); color: #f8fafc; padding: 1.2rem 1rem; font-weight: 600; font-size: 1rem; }
+        td { padding: 1.1rem 1rem; border-bottom: 1px solid #dee5ed; color: #0f172a; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fff9ed; }
+        
+        .tips { 
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.8rem; margin: 3rem 0 1rem;
+        }
+        .tip { 
+            background: linear-gradient(145deg, #2b3a4a, #1d2a35); 
+            color: white; padding: 2rem 1.5rem; border-radius: 24px;
+            text-align: center; box-shadow: 0 15px 30px -12px #0b1a2e;
+            border: 1px solid #fbbf24; transition: 0.2s;
+        }
+        .tip:hover { background: #1e3a4a; transform: scale(1.02); }
+        .tip code { background: #fde68a; color: #0f172a; padding: 0.2rem 0.6rem; border-radius: 30px; font-weight: 600; display: inline-block; margin: 0.4rem 0; }
+        
+        footer { 
+            background: #0b1120; color: #e2e8f0; padding: 3rem 2rem; text-align: center;
+            font-size: 1.2rem; border-top: 2px solid #facc15;
+        }
+        footer strong { color: #fbbf24; }
+        
+        @media (max-width: 700px) {
+            body { padding: 0.8rem; }
+            .container { border-radius: 2rem; }
+            section { padding: 2rem 1.5rem; }
+            h2 { font-size: 1.8rem; }
+            .prompt-text { font-size: 0.85rem; padding: 1.2rem; }
+        }
+        /* badge calidad */
+        .badge-2026 {
+            background: #facc15; color: #0f172a; border-radius: 30px; padding: 0.3rem 1.2rem;
+            font-weight: 600; font-size: 0.8rem; letter-spacing: 0.3px; text-transform: uppercase;
+            display: inline-block; margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎨 Guía Prompts IA Imágenes<br><span style="font-size: 0.65em;">filtros · ángulos · iluminación 2026</span></h1>
+            <p class="subtitle">Midjourney V7 · DALL‑E · Flux.2 | copiá y pegá directo</p>
+        </header>
+
+        <!-- ESTRUCTURA BASE -->
+        <section>
+            <h2>📐 Estructura base (plantilla)</h2>
+            <div class="estructura">
+[Sujeto] + [Estilo / atmósfera] + [Ángulo] + [Iluminación] + [Filtros / lente] + [Calidad / ratio] <br><br>
+<strong>Ejemplo listo:</strong> “Mujer argentina 30 años, Kodak Portra 400, close‑up 85mm, golden hour, grano fino + viñeta, cinematic —ar 2:3 —v 7”
+            </div>
+            <p style="color: #2b3b4b; margin-top: 1rem;">🧠 <strong>completá los bloques</strong> y obtené imágenes profesionales.</p>
+        </section>
+
+        <!-- FILTROS + EFECTOS (dos ejemplos claros) -->
+        <section>
+            <h2>🔥 Filtros y efectos · película / neón</h2>
+            
+            <div class="prompt-card">
+                <div class="prompt-title">🎞️ Cine vintage Kodak</div>
+                <div class="prompt-text">
+Retrato mujer 30 años argentina, película Kodak Portra 400 escaneada, grano fino visible, viñeta suave en bordes, flares anamórficos dorados, luz golden hour, close‑up 85mm f/1.4, —ar 2:3 —v 7 —q 2
+                </div>
+                <div class="filtros"><strong>filtros:</strong> grano película · viñeta · lens flares · Portra 400</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">🌌 Neón cyberpunk</div>
+                <div class="prompt-text">
+Calle lluviosa Tokio noche, neón púrpura/rojo reflejado en charcos, vapor de alcantarillas, high angle drone shot, god rays volumétricos, lens distortion sutil, cinematic 35mm, —ar 16:9 —v 7 —style raw
+                </div>
+                <div class="filtros"><strong>filtros:</strong> god rays · lens distortion · reflejos volumétricos · vapor</div>
+            </div>
+        </section>
+
+        <!-- ÁNGULOS CINE -->
+        <section>
+            <h2>📷 Ángulos cinematográficos</h2>
+            
+            <div class="prompt-card">
+                <div class="prompt-title">⚔️ Low angle · poder</div>
+                <div class="prompt-text">
+Guerrero vikingo empuñando hacha, low angle shot mirando hacia arriba, dramatic chiaroscuro lighting, niebla densa en primer plano, epic fantasy matte painting by Greg Rutkowski, —ar 9:16 —stylize 750 —v 7
+                </div>
+                <div class="filtros"><strong>ángulo:</strong> low angle (impone grandeza)</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">🌲 High angle · fragilidad</div>
+                <div class="prompt-text">
+Niño perdido en bosque encantado, high angle overhead shot, luz filtrada por copas de árboles, partículas de polvo flotando, Studio Ghibli style, soft focus background, 8k, —ar 1:1 —v 7
+                </div>
+                <div class="filtros"><strong>ángulo:</strong> high angle (fragilidad / vulnerabilidad)</div>
+            </div>
+        </section>
+
+        <!-- ILUMINACIÓN PRO -->
+        <section>
+            <h2>💡 Iluminación profesional</h2>
+            
+            <div class="prompt-card">
+                <div class="prompt-title">🏃 Rim light · épico</div>
+                <div class="prompt-text">
+Atleta corriendo al amanecer en la playa, silhouette rim lighting contra sol naciente, hair light intensa, color grade teal‑orange, shallow depth of field f/2.8, epic sports photography, —ar 16:9 —v 7
+                </div>
+                <div class="filtros"><strong>luces:</strong> rim light + hair light + teal‑orange</div>
+            </div>
+
+            <div class="prompt-card">
+                <div class="prompt-title">💎 Softbox · producto</div>
+                <div class="prompt-text">
+Botella de perfume cristal tallado, softbox lighting tres puntos, reflejos especulares controlados, fondo degradé negro‑gris, macro shot 100mm f/2, product photography profesional, —ar 1:1 —v 7 —q 2
+                </div>
+                <div class="filtros"><strong>luces:</strong> softbox 3‑point · especulares · macro</div>
+            </div>
+        </section>
+
+        <!-- COMPARATIVA IA 2026 (tabla mejorada) -->
+        <section>
+            <h2>⚙️ Comparativa IAs 2026</h2>
+            <div class="comparacion">
+                <table>
+                    <thead>
+                        <tr><th>Uso principal</th><th>Mejor IA</th><th>Por qué elegirla</th><th>Precio ref.</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>🎨 Arte / estética</td><td><strong>Midjourney V7</strong></td><td>texturas e iluminación orgánica</td><td>$10/mes</td></tr>
+                        <tr><td>📝 Texto legible</td><td><strong>DALL‑E (GPT‑4o)</strong></td><td>tipografía perfecta</td><td>$20 Plus</td></tr>
+                        <tr><td>⚡ Rápida / gratis</td><td><strong>Flux.2</strong></td><td>precisa + velocidad (fiddl.art)</td><td>gratis / $9 Pro</td></tr>
+                        <tr><td>🎯 Control técnico</td><td><strong>Stable Diffusion 3.5</strong></td><td>LoRAs + inpainting</td><td>gratis (GPU propia)</td></tr>
+                    </tbody>
+                </table>
+                <p style="margin-top: 1.5rem; font-size: 0.95rem; color: #3a4a5e;">⭐ <strong>Midjourney v7:</strong> añadí <code>—v 7 —stylize 600 —q 2</code> para calidad máxima.</p>
+            </div>
+        </section>
+
+        <!-- TIPS PRO -->
+        <section>
+            <h2>🚀 Tips pro por IA</h2>
+            <div class="tips">
+                <div class="tip">
+                    <strong>🎬 Midjourney</strong><br>
+                    <code>—v 7 —stylize 600 —q 2</code><br>
+                    textura y luz cinematográfica
+                </div>
+                <div class="tip">
+                    <strong>🗣️ DALL‑E</strong><br>
+                    “tomá esta imagen y cambiá lighting a golden hour”<br>
+                    estilo conversacional
+                </div>
+                <div class="tip">
+                    <strong>⚡ Flux.2</strong><br>
+                    fiddl.art (gratis)<br>
+                    ideal para arrancar
+                </div>
+                <div class="tip">
+                    <strong>🛠️ SD3.5</strong><br>
+                    LoRAs de filtros<br>
+                    control absoluto
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER + DATOS ARG -->
+        <footer>
+            <p>🎯 <strong>Daniel Villarruel · IA Prompts · Tandil</strong></p>
+            
+        </footer>
+    </div>
+</body>
+</html>
